@@ -1,0 +1,37 @@
+# Units indexed by their H3 cell; a search by the cells near a point.
+role admin
+
+value Nearby
+  count int
+
+value ParentView
+  res int
+
+aggregate Unit
+  id uuid
+  lat float
+  lon float
+  at H3.Cell?
+
+  index byCell(at)
+
+  command(admin) Move(toLat float, toLon float)
+    moved(toLat: toLat, toLon: toLon, cell: H3.cell(lat: toLat, lon: toLon, res: 9))
+
+  event moved(toLat float, toLon float, cell H3.Cell)
+    lat = toLat
+    lon = toLon
+    at = cell
+
+  query(admin) Near(fromLat float, fromLon float, steps int) Nearby
+    let here = H3.cell(lat: fromLat, lon: fromLon, res: 9)
+    let rows = [Unit]
+      .where(at in H3.ring(origin: here, k: steps))
+      .limit(100)
+    return Nearby(count: rows.count)
+
+  query(admin) Parent(unitId Unit.Id) ParentView
+    let c = [unitId]?.at
+    if c == none
+      return ParentView(res: -1)
+    return ParentView(res: H3.resolution(of: H3.parent(child: c, res: 7)))

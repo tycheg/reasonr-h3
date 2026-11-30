@@ -1,0 +1,25 @@
+# The ReasonR module H3: the hexagonal grid of Uber's H3 (compiler plan
+# 0030). The functions are Go code linked into the engine: a binary that
+# runs a model with this module imports github.com/tycheg/reasonr-h3/native.
+
+native H3
+  ## An H3 cell: its index in hexadecimal, such as 8928308280fffff
+  type Cell
+  ## The cell of a point at a resolution, 0 (largest) to 15
+  cell(lat float, lon float, res int) Cell
+  ## The cells within k steps of a cell, the cell included; k is at most 50
+  ring(origin Cell, k int) set<Cell>
+  ## The cell's ancestor at a coarser resolution
+  parent(child Cell, res int) Cell
+  ## The cell's descendants at a finer resolution, at most 2401
+  children(parent Cell, res int) set<Cell>
+  ## The cells whose centers lie in a polygon, at most 10000
+  cells(lats list<float>, lons list<float>, res int) set<Cell>
+  ## The latitude of the cell's center
+  lat(center Cell) float
+  ## The longitude of the cell's center
+  lon(center Cell) float
+  ## The cell's resolution
+  resolution(of Cell) int
+  ## The number of grid steps between two cells
+  distance(from Cell, to Cell) int

@@ -1,0 +1,13 @@
+let u1 = new Unit.Id
+let u2 = new Unit.Id
+let u3 = new Unit.Id
+
+test "Units in the cells around a point"
+  given
+    [u1].Move(toLat: 37.775938728915946, toLon: -122.41795063018799).as(admin)
+    [u2].Move(toLat: 37.7785, toLon: -122.4205).as(admin)
+    [u3].Move(toLat: 37.8044, toLon: -122.2712).as(admin)
+  then
+    Unit.Near(fromLat: 37.775938728915946, fromLon: -122.41795063018799, steps: 0).as(admin).matches(count: 1)
+    Unit.Near(fromLat: 37.775938728915946, fromLon: -122.41795063018799, steps: 3).as(admin).matches(count: 2)
+    Unit.Parent(unitId: u1).as(admin).matches(res: 7)

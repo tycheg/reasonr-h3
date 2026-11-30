@@ -1,0 +1,7 @@
+# A project that uses the module: units searched by the H3 cells near a point.
+module: example.com/nearby
+src: src
+requires:
+  github.com/tycheg/reasonr-h3: v0.1.0
+replace:
+  github.com/tycheg/reasonr-h3: ../..

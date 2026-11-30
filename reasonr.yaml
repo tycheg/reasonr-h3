@@ -1,0 +1,4 @@
+# A ReasonR module: the hexagonal grid of Uber's H3. Its functions are Go
+# code in native/, which a binary links (README).
+module: github.com/tycheg/reasonr-h3
+src: src
